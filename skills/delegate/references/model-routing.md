@@ -2,7 +2,7 @@
 
 Choose the model for the work and the cost of a mistake. Choose reasoning effort for the uncertainty remaining in the assignment. Batch repetitive items that share a rule. Raise effort when a contradiction, dependency, or hypothesis needs investigation. When a wrong answer would be hard to detect or would cause substantial rework, start with a model that can test the critical assumption.
 
-Prefer the shortest credible time to a verified result, including briefing, waiting, integration, verification, and likely rework. When two routes take about the same time, prefer the one that uses fewer tokens. Work directly when a quick check or edit would take less time than assigning and verifying it.
+Use the effort guide or one relevant model card for the routing question at hand. A capable model at low effort can suit a clear brief with costly consequences.
 
 ## Reasoning effort
 
@@ -15,7 +15,7 @@ Prefer the shortest credible time to a verified result, including briefing, wait
 
 The four Codex models below cover 23 model and effort pairs. Luna goes through `max`, and Terra, Sol, and Astra go through `ultra`. The source guidance was checked on December 3, 2026. Verify what the current Codex launch tool supports, since settings differ by product and client. Host permissions, capacity, and delegation depth still apply at `ultra`. [Codex reasoning settings](https://learn.chatgpt.com/docs/models#know-when-to-use-max-or-ultra)
 
-Pass the supported `model` and `reasoning_effort` explicitly when launching a worker. If overrides require fresh context, supply a self-contained brief. A configured role can take precedence over a launch request. Use another suitable supported pair from the cards or continue directly if the preferred pair is unavailable. When reporting worker settings, use the settings confirmed by the host when available and label settings visible only in the request as requested. [Codex subagent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+Pass the supported `model` and `reasoning_effort` explicitly when launching a worker. Use `fork_turns: "none"` and a self-contained `message` when the host requires fresh context for overrides or a clean brief is appropriate. A configured role can take precedence over a launch request. When the host offers inheritance or defaults only, delegate if the effective pair is known and suitable. Use another suitable supported pair from the cards or continue directly if a preference is unavailable. Surface an unavailable user-required pair and preserve that constraint. When reporting worker settings, use the settings confirmed by the host when available and label settings visible only in the request as requested. [Codex subagent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
 In each card, **OpenAI** marks an adapted official example or starting point for that pair. **Delegate** marks a routing heuristic from this skill. The checks and escalation cues in every row are skill guidance.
 
